@@ -1,67 +1,249 @@
-CareerElevate
+🚀 CareerElevate
 CareerElevate is an AI-powered career guidance web application that helps users discover personalized career pathways, explore job opportunities, and plan their educational journey.
 
-🚀 Tech Stack
-Frontend: React, TypeScript, Vite, Tailwind CSS, Wouter (routing)
-Backend: Node.js, Express, TypeScript
-Database: PostgreSQL (Neon), Drizzle ORM
-AI Integration: Google Gemini API (Generative AI)
-Job Listings: Mock API (with filterable skills/experience), ready for integration with real APIs
+🧰 Tech Stack
+Frontend
+
+
+React
+
+
+TypeScript
+
+
+Vite
+
+
+Tailwind CSS
+
+
+Wouter (routing)
+
+
+Backend
+
+
+Node.js
+
+
+Express
+
+
+TypeScript
+
+
+Database
+
+
+PostgreSQL (Neon)
+
+
+Drizzle ORM
+
+
+AI Integration
+
+
+Google Gemini API (Generative AI)
+
+
+Other
+
+
+Mock Job Listings API (filterable by skills & experience, ready for real API integration)
+
+
 Testing: Jest, React Testing Library
-🗂️ Project Structure
-CareerElevate/
-├── client/                # Frontend React app
-│   └── src/
-│       ├── pages/         # Main pages (home, job-listings, career-assessment, etc.)
-│       ├── components/    # Reusable UI components
-│       └── lib/           # API utilities, hooks, etc.
-├── server/                # Backend Express app
-│   ├── routes.ts          # API routes (auth, assessments, jobs, etc.)
-│   ├── services/          # AI, job, and other service logic
-│   └── storage.ts         # Database logic (Drizzle ORM)
-├── shared/                # Shared types and schema
-├── app.env                # Environment variables (not committed)
-└── README.md              # Project documentation
-🧠 Main Logic & Features
-1. Authentication
-User registration, login, logout, and session management
-Secure password hashing and session cookies
-2. Career Assessment
-Multi-step form collects education, interests, skills, and goals
-On submit, data is sent to the backend and stored in the database
-AI-powered recommendations are generated using the Gemini API
-3. AI Recommendations
-The backend formats user data and sends it to Gemini
-Gemini returns personalized career pathways, which are displayed to the user
-Fallback logic provides generic recommendations if AI is unavailable
-4. Educational Pathways
-Users can browse and explore various educational and career pathways
-Pathways are seeded in the database and fetched via API
-5. Job Listings
-Users can filter jobs by skills and experience level
-Job cards display title, company, location, required skills, and salary
-Currently uses mock data, but ready for integration with real job APIs (e.g., RapidAPI JSearch)
-6. Payments (Optional)
-Payment endpoints and logic are scaffolded for future premium features
-🛠️ How It Works
+
+
+
+📁 Project Structure
+CareerElevate/├── client/                # Frontend React app│   └── src/│       ├── pages/         # Main pages (home, job listings, assessment, etc.)│       ├── components/    # Reusable UI components│       └── lib/           # API utilities, hooks, helpers│├── server/                # Backend Express app│   ├── routes.ts          # API routes (auth, jobs, assessments)│   ├── services/          # Business logic (AI, jobs, etc.)│   └── storage.ts         # Database logic (Drizzle ORM)│├── shared/                # Shared types and schemas├── app.env                # Environment variables (not committed)└── README.md              # Project documentation
+
+🧠 Core Features
+🔐 Authentication
+
+
+User registration, login, and logout
+
+
+Session management with secure cookies
+
+
+Password hashing for security
+
+
+📊 Career Assessment
+
+
+Multi-step form capturing:
+
+
+Education
+
+
+Interests
+
+
+Skills
+
+
+Goals
+
+
+
+
+Data stored in the database
+
+
+AI-generated recommendations based on responses
+
+
+🤖 AI Recommendations
+
+
+Backend sends structured user data to Gemini API
+
+
+Returns personalized career pathways
+
+
+Fallback system provides generic suggestions if AI is unavailable
+
+
+🎓 Educational Pathways
+
+
+Pre-seeded career and education pathways
+
+
+Browse and explore via API
+
+
+💼 Job Listings
+
+
+Filter jobs by:
+
+
+Skills
+
+
+Experience level
+
+
+
+
+Job cards include:
+
+
+Title
+
+
+Company
+
+
+Location
+
+
+Skills
+
+
+Salary
+
+
+
+
+Currently uses mock data (ready for real API integration)
+
+
+💳 Payments (Optional / Future)
+
+
+Scaffolded endpoints for premium features
+
+
+
+⚙️ How It Works
+
+
 User interacts with the frontend (React app)
+
+
 Frontend sends API requests to the backend (Express server)
-Backend processes requests, interacts with the database and Gemini API as needed
-Backend sends responses (data, errors, recommendations) back to the frontend
-Frontend updates the UI based on the response
-📝 Setup & Development
-Clone the repo and install dependencies:
-git clone https://github.com/Sankeerth9/career_elevate.git
-cd career_elevate
+
+
+Backend:
+
+
+Processes requests
+
+
+Interacts with database
+
+
+Calls Gemini API (if needed)
+
+
+
+
+Backend returns responses (data/recommendations/errors)
+
+
+Frontend updates UI dynamically
+
+
+
+🛠️ Setup & Development
+1. Clone the Repository
+git clone https://github.com/Sankeerth9/career_elevate.gitcd career_elevate
+2. Install Dependencies
 npm install
-Create an app.env file with your database and Gemini API keys
-Start the development server:
+3. Configure Environment Variables
+Create an app.env file and add:
+
+
+Database credentials
+
+
+Gemini API key
+
+
+4. Run the Development Server
 npm run dev
-Open http://localhost:3000 in your browser
-📦 Extending the Project
-Integrate a real job API by updating the backend /api/jobs endpoint
-Add more filters (location, salary, job type) to the job listings page
-Enhance AI prompts for more personalized recommendations
-Add user dashboards, notifications, and premium features
+5. Open in Browser
+http://localhost:3000
+
+📦 Future Enhancements
+
+
+Integrate real job APIs (e.g., JSearch via RapidAPI)
+
+
+Add advanced filters (location, salary, job type)
+
+
+Improve AI prompts for deeper personalization
+
+
+Build user dashboards & notifications
+
+
+Introduce premium features
+
+
+
 📄 License
-MIT
+This project is licensed under the MIT License.
+
+If you want, I can also:
+
+
+Make it more “GitHub flashy” (badges, screenshots, demo GIFs)
+
+
+Add API documentation section
+
+
+Or tailor it for a resume/project portfolio 🚀
+
