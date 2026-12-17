@@ -247,3 +247,7 @@ Add API documentation section
 
 Or tailor it for a resume/project portfolio 🚀
 
+### Job search configuration
+
+Set the server environment variable `JOOBLE_API_KEY` to enable job search.
+The endpoint returns a service-unavailable response until a key is configured.

@@ -313,10 +313,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Proxy endpoint for job search
   apiRouter.post("/jobs", async (req, res) => {
     try {
-      const JOOBLE_API_KEY = process.env.JOOBLE_API_KEY || "14dyYM46voA84isX7xcbXg";
+      const JOOBLE_API_KEY = process.env.JOOBLE_API_KEY;
+      if (!JOOBLE_API_KEY) {
+        return res.status(503).json({ message: "Job search is not configured" });
+      }
       // Only send keywords and location to Jooble
-      const { keywords, location } = req.body;
-      const joobleBody = { keywords, location: location || "" };
+      const { keywords, location } = req.body ?? {};
+      if (typeof keywords !== "string" || !keywords.trim() ||
+          (location !== undefined && typeof location !== "string")) {
+        return res.status(400).json({ message: "Enter job keywords and an optional location" });
+      }
+      const joobleBody = { keywords: keywords.trim(), location: location?.trim() || "" };
       const response = await fetch(`https://jooble.org/api/${JOOBLE_API_KEY}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
