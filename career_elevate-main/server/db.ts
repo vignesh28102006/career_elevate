@@ -1,36 +1,35 @@
+import "dotenv/config";
 import { neon, neonConfig } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { drizzle as drizzlePg } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "@shared/schema";
 
-// Set default database URL for development
-if (!process.env.DATABASE_URL) {
-  process.env.DATABASE_URL = "postgresql://neondb_owner:npg_0mduAbsrpt8x@ep-empty-pond-a4yt4r7i-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require";
+const databaseUrl = process.env.NODE_ENV === "test" ? process.env.DATABASE_URL_TEST : process.env.DATABASE_URL;
+if (!databaseUrl) {
+  throw new Error(process.env.NODE_ENV === "test" ? "DATABASE_URL_TEST is required" : "DATABASE_URL is required");
 }
 
-let db;
-
-if (process.env.NODE_ENV === 'test') {
-  // Use regular PostgreSQL for testing
-  const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    max: 1, // Use a single connection for testing
-    idleTimeoutMillis: 0, // Disable idle timeout
+function createTestDatabase(connectionString: string) {
+  const pool = new Pool({ connectionString, max: 1, idleTimeoutMillis: 0 });
+  pool.on("error", (error) => {
+    console.error("Unexpected error on idle database connection", error);
   });
+  return drizzlePg(pool, { schema });
+}
 
-  // Handle connection errors
-  pool.on('error', (err) => {
-    console.error('Unexpected error on idle client', err);
-    process.exit(-1);
-  });
-
-  db = drizzlePg(pool, { schema });
-} else {
-  // Use Neon's serverless driver for production
+function createProductionDatabase(connectionString: string) {
   neonConfig.webSocketConstructor = WebSocket;
-  const sql = neon(process.env.DATABASE_URL);
-  db = drizzle(sql);
+  return drizzle(neon(connectionString), { schema });
 }
 
-export { db };
+export const db = process.env.NODE_ENV === "test"
+  ? createTestDatabase(databaseUrl)
+  : createProductionDatabase(databaseUrl);
+
+
+export async function closeTestDatabase() {
+  if (db.$client instanceof Pool) {
+    await db.$client.end();
+  }
+}

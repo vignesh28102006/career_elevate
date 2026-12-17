@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
 import { useLocation } from "wouter";
@@ -8,45 +8,45 @@ import { z } from "zod";
 import { useAuth } from "@/context/authContext";
 import { submitCareerAssessment } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
-import { 
-  educationLevels, 
-  states, 
-  careerAims, 
-  budgetRanges 
+import {
+educationLevels,
+states,
+careerAims,
+budgetRanges
 } from "@shared/schema";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,
+CardDescription,
+CardFooter,
+CardHeader,
+CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
+Form,
+FormControl,
+FormDescription,
+FormField,
+FormItem,
+FormLabel,
+FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
 } from "@/components/ui/select";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+Tabs,
+TabsContent,
+TabsList,
+TabsTrigger,
 } from "@/components/ui/tabs";
 import { Loader2 } from "lucide-react";
 
@@ -95,7 +95,7 @@ const skillOptions = [
 
 export default function CareerAssessment() {
   const { t } = useTranslation();
-  const { user, isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { toast } = useToast();
   const [_, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState("step1");
@@ -145,10 +145,7 @@ export default function CareerAssessment() {
         return;
       }
       
-      const assessment = await submitCareerAssessment({
-        ...data,
-        userId: user?.id,
-      });
+      const assessment = await submitCareerAssessment(data);
       
       toast({
         title: "Assessment completed",

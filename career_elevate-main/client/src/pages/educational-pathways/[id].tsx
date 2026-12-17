@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect,useState } from "react";
 import { useRoute } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Helmet } from "react-helmet";
@@ -8,47 +8,45 @@ import { useToast } from "@/hooks/use-toast";
 import { getExamsByCareer } from "@/data/entranceExams";
 
 import {
-  Building,
-  Heart,
-  Scale,
-  GraduationCap,
-  BookOpen,
-  TrendingUp,
-  Calendar,
-  Award,
-  DollarSign,
-  Landmark,
-  User,
-  Briefcase,
-  ArrowLeft,
-  ExternalLink,
-  School,
-  Clock,
-  Globe,
-  CheckCircle2,
-  FileText,
+Building,
+Heart,
+Scale,
+GraduationCap,
+BookOpen,
+TrendingUp,
+Calendar,
+Award,
+DollarSign,User,
+Briefcase,
+ArrowLeft,
+ExternalLink,
+School,
+Clock,
+Globe,
+CheckCircle2,
+FileText
 } from "lucide-react";
 
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,
+CardDescription,
+CardFooter,
+CardHeader,
+CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+Tabs,
+TabsContent,
+TabsList,
+TabsTrigger,
 } from "@/components/ui/tabs";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+Accordion,
+AccordionContent,
+AccordionItem,
+AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";

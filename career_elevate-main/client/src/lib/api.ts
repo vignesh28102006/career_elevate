@@ -1,4 +1,4 @@
-import { EducationalPathway, CareerAssessment, Payment } from "@shared/schema";
+import { EducationalPathway, CareerAssessment, InsertCareerAssessment, Payment } from "@shared/schema";
 import { queryClient } from "./queryClient";
 
 export async function getEducationalPathways(educationLevel?: string): Promise<EducationalPathway[]> {
@@ -26,7 +26,7 @@ export function invalidatePathwaysCache() {
   return queryClient.invalidateQueries({ queryKey: ['/api/pathways'] });
 }
 
-export async function submitCareerAssessment(formData: Omit<CareerAssessment, 'id' | 'userId' | 'createdAt' | 'results'>): Promise<CareerAssessment> {
+export async function submitCareerAssessment(formData: Omit<InsertCareerAssessment, 'userId'>): Promise<CareerAssessment> {
   const response = await fetch('/api/assessments', {
     method: 'POST',
     headers: {

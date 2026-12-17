@@ -1,6 +1,7 @@
 import express, { type Express, Request, Response } from "express";
 import session from "express-session";
 import { createServer, type Server } from "http";
+import { randomBytes } from "node:crypto";
 import { storage } from "./storage";
 import { insertUserSchema, insertCareerAssessmentSchema, insertPaymentSchema } from "@shared/schema";
 import { calculateFees } from "./services/feeCalculator";
@@ -11,6 +12,10 @@ import MemoryStore from "memorystore";
 const SessionStore = MemoryStore(session);
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  const sessionSecret = process.env.SESSION_SECRET;
+  if (process.env.NODE_ENV === "production" && !sessionSecret) {
+    throw new Error("SESSION_SECRET is required in production");
+  }
   // Setup session middleware
   app.use(
     session({
@@ -26,7 +31,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }),
       resave: false,
       saveUninitialized: false,
-      secret: process.env.SESSION_SECRET || "career-path-ai-secret",
+      secret: sessionSecret || randomBytes(32).toString("hex"),
     })
   );
 
@@ -344,8 +349,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Add test endpoint for Gemini
-  apiRouter.get("/test-gemini", async (req, res) => {
+  apiRouter.get("/test-gemini", async (_req, res) => {
     try {
+      const { model } = await import("./services/gemini");
       const result = await model.generateContent("Hello! Can you confirm this API is working?");
       const response = await result.response;
       const text = response.text();

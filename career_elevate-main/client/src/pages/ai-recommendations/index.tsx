@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState,useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
 import { useForm } from "react-hook-form";
@@ -6,53 +6,52 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { educationLevels, careerAims, states, budgetRanges } from "@shared/schema";
+import { educationLevels,careerAims,states,budgetRanges } from "@shared/schema";
 import PathwayExamDetails from "./PathwayExamDetails";
-import { useLocation } from "wouter";
 
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,
+CardDescription,
+CardFooter,
+CardHeader,
+CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
+Form,
+FormControl,
+FormDescription,
+FormField,
+FormItem,
+FormLabel,
+FormMessage,
 } from "@/components/ui/form";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+Select,
+SelectContent,
+SelectItem,
+SelectTrigger,
+SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import {
-  Brain,
-  ChevronRight,
-  Briefcase,
-  GraduationCap,
-  TrendingUp,
-  DollarSign,
-  CheckCircle,
-  PieChart,
-  Star,
-  Lightbulb,
-  MapPin,
-  FileText,
-  Building,
-  BookOpen
+Brain,
+ChevronRight,
+Briefcase,
+GraduationCap,
+TrendingUp,
+DollarSign,
+CheckCircle,
+PieChart,
+Star,
+Lightbulb,
+MapPin,
+FileText,
+Building,
+BookOpen
 } from "lucide-react";
 
 // Define form schema
@@ -75,7 +74,6 @@ export default function AIRecommendations() {
   const [recommendations, setRecommendations] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [assessment, setAssessment] = useState<any>(null);
-  const [_, setLocation] = useLocation();
   const [selectedPathway, setSelectedPathway] = useState<{
     id: number;
     title: string;
@@ -133,7 +131,7 @@ export default function AIRecommendations() {
   }, [toast]);
 
   // Function to generate recommendations based on education level and career aim
-  const getEducationBasedRecommendations = async (educationLevel: string, careerAim: string = "") => {
+  const getEducationBasedRecommendations = async (careerAim: string = "") => {
     // Base recommendations by career aim
     const recommendationsByCareerAim: {[key: string]: any[]} = {
       "engineering": [
@@ -476,7 +474,7 @@ export default function AIRecommendations() {
       console.error("Error:", error);
       
       // If API call fails, use education-based recommendations as a fallback
-      const fallbackRecommendations = await getEducationBasedRecommendations(data.educationLevel, data.careerAim);
+      const fallbackRecommendations = await getEducationBasedRecommendations(data.careerAim);
       setRecommendations(fallbackRecommendations);
       setAssessment(data);
       

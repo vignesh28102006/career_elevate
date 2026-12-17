@@ -77,7 +77,12 @@ export class MemStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = this.userCurrentId++;
     const now = new Date();
-    const user: User = { ...insertUser, id, createdAt: now };
+    const user: User = {
+      ...insertUser, id, createdAt: now,
+      state: insertUser.state ?? null, fullName: insertUser.fullName ?? null,
+      phone: insertUser.phone ?? null, educationLevel: insertUser.educationLevel ?? null,
+      languagePreference: insertUser.languagePreference ?? null,
+    };
     this.users.set(id, user);
     return user;
   }
@@ -99,7 +104,13 @@ export class MemStorage implements IStorage {
       ...insertAssessment, 
       id, 
       createdAt: now,
-      results: null
+      results: null,
+      userId: insertAssessment.userId ?? null, state: insertAssessment.state ?? null,
+      careerAim: insertAssessment.careerAim ?? null, budget: insertAssessment.budget ?? null,
+      entranceRank: insertAssessment.entranceRank ?? null,
+      willingToRelocate: insertAssessment.willingToRelocate ?? null,
+      preferredDistance: insertAssessment.preferredDistance ?? null,
+      interests: insertAssessment.interests ?? null, skills: insertAssessment.skills ?? null,
     };
     this.careerAssessments.set(id, assessment);
     return assessment;
@@ -132,7 +143,12 @@ export class MemStorage implements IStorage {
   
   async createEducationalPathway(insertPathway: InsertEducationalPathway): Promise<EducationalPathway> {
     const id = this.pathwayCurrentId++;
-    const pathway: EducationalPathway = { ...insertPathway, id };
+    const pathway: EducationalPathway = {
+      ...insertPathway, id, icon: insertPathway.icon ?? null,
+      entranceExams: insertPathway.entranceExams ?? null, topInstitutes: insertPathway.topInstitutes ?? null,
+      averageFees: insertPathway.averageFees ?? null, jobProspects: insertPathway.jobProspects ?? null,
+      growthRate: insertPathway.growthRate ?? null,
+    };
     this.educationalPathways.set(id, pathway);
     return pathway;
   }
@@ -141,7 +157,10 @@ export class MemStorage implements IStorage {
   async createPayment(insertPayment: InsertPayment): Promise<Payment> {
     const id = this.paymentCurrentId++;
     const now = new Date();
-    const payment: Payment = { ...insertPayment, id, createdAt: now };
+    const payment: Payment = {
+      ...insertPayment, id, createdAt: now,
+      userId: insertPayment.userId ?? null, transactionId: insertPayment.transactionId ?? null,
+    };
     this.payments.set(id, payment);
     return payment;
   }

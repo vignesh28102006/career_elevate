@@ -1,15 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
-import { 
-  Building, 
-  MapPin, 
-  DollarSign, 
-  ArrowRight, 
-  TrendingUp 
+import {
+Building,
+MapPin,
+DollarSign,
+ArrowRight
 } from "lucide-react";
-import { 
-  trendingCareers, 
-  jobListings 
+import {
+trendingCareers,
+jobListings
 } from "@/data/jobMarketData";
 
 export default function JobMarketSection() {

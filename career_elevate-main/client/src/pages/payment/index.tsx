@@ -5,32 +5,28 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/context/authContext";
 import { useToast } from "@/hooks/use-toast";
 import { createPayment } from "@/lib/api";
-import { packageTypes } from "@shared/schema";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,
+CardDescription,
+CardFooter,
+CardHeader,
+CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+Tabs,TabsList,
+TabsTrigger
 } from "@/components/ui/tabs";
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
+Form,
+FormControl,
+FormField,
+FormItem,
+FormLabel,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Loader2, Check } from "lucide-react";
+import { Loader2,Check } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -125,8 +121,8 @@ export default function Payment() {
     ? selectedPackageDetails?.monthlyPrice 
     : selectedPackageDetails?.yearlyPrice;
 
-  async function onSubmit(data: PaymentFormValues) {
-    if (!user) return;
+  async function onSubmit() {
+    if (!user || amount === undefined) return;
 
     try {
       setIsLoading(true);

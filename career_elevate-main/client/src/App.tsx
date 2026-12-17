@@ -1,9 +1,5 @@
-import { Suspense, lazy } from "react";
-import { Route, Switch, Router as WouterRouter } from "wouter";
-import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Suspense,lazy } from "react";
+import { Route,Switch,Router as WouterRouter } from "wouter";
 import Layout from "@/components/Layout";
 import NotFound from "@/pages/not-found";
 

@@ -1,8 +1,7 @@
 import request from "supertest";
-import { app, initializeApp } from "../index";
-import { db } from "../db";
-import { users, careerAssessments } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { app,initializeApp } from "../index";
+import { closeTestDatabase, db } from "../db";
+import { users,careerAssessments } from "@shared/schema";
 
 describe("Career Assessment Tests", () => {
   let authCookies: string[];
@@ -49,6 +48,7 @@ describe("Career Assessment Tests", () => {
     // Clean up after tests
     await db.delete(careerAssessments);
     await db.delete(users);
+    await closeTestDatabase();
   });
 
   test("Create career assessment", async () => {
