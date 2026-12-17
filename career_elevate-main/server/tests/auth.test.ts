@@ -1,8 +1,7 @@
 import request from "supertest";
-import { app, initializeApp } from "../index";
-import { db } from "../db";
-import { users, careerAssessments } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { app,initializeApp } from "../index";
+import { closeTestDatabase, db } from "../db";
+import { users,careerAssessments } from "@shared/schema";
 
 describe("Authentication Tests", () => {
   beforeAll(async () => {
@@ -17,6 +16,7 @@ describe("Authentication Tests", () => {
     // Clean up after tests
     await db.delete(careerAssessments);
     await db.delete(users);
+    await closeTestDatabase();
   });
 
   test("Register new user", async () => {

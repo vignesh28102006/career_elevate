@@ -3,35 +3,33 @@ import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { getEducationalPathways } from "@/lib/api";
 import { EducationalPathway } from "@shared/schema";
 import { trendingCareerFields } from "@/lib/careerData";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,
+CardDescription,
+CardFooter,
+CardHeader,
+CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+Tabs,
+TabsContent,
+TabsList,
+TabsTrigger,
 } from "@/components/ui/tabs";
 import {
-  BarChart,
-  Building,
-  GraduationCap,
-  Briefcase,
-  ArrowRight,
-  ChevronRight,
-  TrendingUp,
-  Banknote,
-  MapPin,
-  Clock
+BarChart,
+Building,
+GraduationCap,
+Briefcase,
+ArrowRight,
+ChevronRight,
+TrendingUp,
+Banknote,
+MapPin
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 

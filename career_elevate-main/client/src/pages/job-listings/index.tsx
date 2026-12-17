@@ -1,61 +1,23 @@
-import { useState, useEffect } from "react";
+import { useState,useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { searchJobs, getSuggestedJobKeywords, type JobListing, type JobFilters } from "./JobSearchAPI";
+import { searchJobs,getSuggestedJobKeywords,type JobFilters } from "./JobSearchAPI";
 import { useToast } from "@/hooks/use-toast";
-import { states } from "@shared/schema";
 
 // UI components
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,CardHeader,
+CardTitle
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Separator } from "@/components/ui/separator";
-import { Pagination } from "@/components/ui/pagination";
-import { Skeleton } from "@/components/ui/skeleton";
 
 // Icons
 import {
-  Briefcase,
-  MapPin,
-  DollarSign,
-  Search,
-  Building,
-  Calendar,
-  ExternalLink,
-  Filter,
-  ChevronRight,
-  ChevronLeft,
-  Clock,
-  GraduationCap,
-  BookOpen,
+Briefcase
 } from "lucide-react";
 
 // Form schema for job search
@@ -66,15 +28,6 @@ const searchFormSchema = z.object({
 });
 
 type SearchFormValues = z.infer<typeof searchFormSchema>;
-
-// Suggested searches based on career paths
-const suggestedSearches = [
-  { name: "Engineering", keywords: "software engineer, mechanical engineer" },
-  { name: "Healthcare", keywords: "nurse, healthcare, medical assistant" },
-  { name: "Business", keywords: "business analyst, marketing, finance" },
-  { name: "Entry Level", keywords: "entry level, trainee, internship" },
-  { name: "Remote", keywords: "remote work, work from home" },
-];
 
 // Skills and experience options
 const skillOptions = [
@@ -131,14 +84,7 @@ export default function JobListingsPage() {
   const { t } = useTranslation();
   const { toast } = useToast();
   
-  const [isLoading, setIsLoading] = useState(false);
-  const [jobListings, setJobListings] = useState<JobListing[]>([]);
-  const [totalJobs, setTotalJobs] = useState(0);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [jobsPerPage] = useState(10);
-  const [activeJobDetail, setActiveJobDetail] = useState<JobListing | null>(null);
-  const [suggestedKeywords, setSuggestedKeywords] = useState<string[]>([]);
-  const [jobs, setJobs] = useState([]);
+  const [jobs, setJobs] = useState<typeof mockJobs>([]);
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [selectedExperience, setSelectedExperience] = useState<string>("");
 
@@ -160,7 +106,6 @@ export default function JobListingsPage() {
         const { educationLevel, careerAim } = JSON.parse(userPrefs);
         if (educationLevel && careerAim) {
           const keywords = getSuggestedJobKeywords(educationLevel, careerAim);
-          setSuggestedKeywords(keywords);
           
           // Auto-populate the form with the first keyword
           if (keywords.length > 0 && !form.getValues('keywords')) {
@@ -190,22 +135,16 @@ export default function JobListingsPage() {
   }, []);
 
   const searchJobsHandler = async (data: SearchFormValues) => {
-    setIsLoading(true);
-    setActiveJobDetail(null);
-    
     try {
       const filters: JobFilters = {
         keywords: data.keywords,
         location: data.location,
         salary: data.salary,
-        page: currentPage,
-        limit: jobsPerPage
+        page: 1,
+        limit: 10
       };
       
       const result = await searchJobs(filters);
-      
-      setJobListings(result.jobs);
-      setTotalJobs(result.totalCount);
       
       if (result.jobs.length === 0) {
         toast({
@@ -226,38 +165,11 @@ export default function JobListingsPage() {
         description: "Failed to fetch job listings. Please try again.",
         variant: "destructive",
       });
-    } finally {
-      setIsLoading(false);
     }
   };
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-    const currentFilters = form.getValues();
-    searchJobsHandler(currentFilters);
-  };
-  
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
-      year: 'numeric', 
-      month: 'short', 
-      day: 'numeric' 
-    });
-  };
-  
-  const handleSuggestedSearch = (keywords: string) => {
-    form.setValue('keywords', keywords);
-    searchJobsHandler({ keywords, location: "", salary: "" });
-  };
-
-  const onSubmit = (data: SearchFormValues) => {
-    setCurrentPage(1);
-    searchJobsHandler(data);
-  };
-
   // Filter jobs based on selected skills and experience
-  const filteredJobs = jobs.filter((job: any) => {
+  const filteredJobs = jobs.filter((job) => {
     // Skills filter: all selected skills must be in job.skills
     const skillsMatch = selectedSkills.length === 0 || selectedSkills.every(skill => job.skills.includes(skill));
     // Experience filter

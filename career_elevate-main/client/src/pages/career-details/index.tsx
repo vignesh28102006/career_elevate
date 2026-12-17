@@ -1,49 +1,46 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
-import { useRoute, Link } from "wouter";
+import { useRoute,Link } from "wouter";
 import { trendingCareerFields } from "@/lib/careerData";
 import { getEducationalPathways } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import { calculateMatchPercentage } from "@/lib/utils";
 import { useAuth } from "@/context/authContext";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,
+CardDescription,
+CardFooter,
+CardHeader,
+CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs,TabsContent,TabsList,TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import {
-  Briefcase,
-  GraduationCap,
-  TrendingUp,
-  DollarSign,
-  MapPin,
-  Building,
-  BookOpen,
-  Clock,
-  Calendar,
-  CheckCircle,
-  AlertCircle,
-  ArrowRight,
-  Award,
-  BarChart,
-  FileText,
-  Lightbulb,
-  Share2,
+Briefcase,
+GraduationCap,
+TrendingUp,
+DollarSign,
+MapPin,
+Building,
+BookOpen,CheckCircle,
+AlertCircle,
+ArrowRight,
+Award,
+BarChart,
+FileText,
+Lightbulb,
+Share2
 } from "lucide-react";
 import { jobListings } from "@/data/jobMarketData";
 
 export default function CareerDetails() {
   const { t } = useTranslation();
-  const [match, params] = useRoute("/career/:id");
+  const [, params] = useRoute("/career/:id");
   const id = params?.id;
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState("overview");
@@ -63,6 +60,7 @@ export default function CareerDetails() {
   // Get educational pathways
   const { data: pathways } = useQuery({
     queryKey: ['/api/pathways'],
+    queryFn: () => getEducationalPathways(),
     staleTime: 5 * 60 * 1000, // 5 minutes
   });
 

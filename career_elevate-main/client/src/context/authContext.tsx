@@ -34,9 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const checkAuth = async () => {
       try {
         setIsLoading(true);
-        const user = await apiRequest<User>("/api/auth/me", {
-          credentials: 'include' // Important for cookie-based sessions
-        });
+        const user = await apiRequest<User>("/api/auth/me");
         
         if (user && user.id) {
           setUser(user);
@@ -60,8 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setIsLoading(true);
       const user = await apiRequest<User>("/api/auth/login", {
         method: "POST",
-        body: { username, password },
-        credentials: 'include' // Important for cookie-based sessions
+        body: { username, password }
       });
       
       setUser(user);
@@ -88,8 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setIsLoading(true);
       const user = await apiRequest<User>("/api/auth/register", {
         method: "POST",
-        body: userData,
-        credentials: 'include' // Important for cookie-based sessions
+        body: userData
       });
       
       setUser(user);
@@ -115,8 +111,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       setIsLoading(true);
       await apiRequest<void>("/api/auth/logout", { 
-        method: "POST",
-        credentials: 'include' // Important for cookie-based sessions
+        method: "POST"
       });
       
       setUser(null);

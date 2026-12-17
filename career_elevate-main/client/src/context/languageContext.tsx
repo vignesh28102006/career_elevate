@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, ReactNode } from "react";
 import { languages } from "@shared/schema";
-import i18n from "../i18n";
+import "../i18n";
 import { useTranslation } from "react-i18next";
 
 // Simple language type from shared schema

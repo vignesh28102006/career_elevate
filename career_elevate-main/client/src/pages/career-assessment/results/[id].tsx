@@ -1,59 +1,56 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
-import { useRoute, Link } from "wouter";
+import { useRoute,Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { getAssessmentById, getEducationalPathway } from "@/lib/api";
+import { getAssessmentById } from "@/lib/api";
 import { useAuth } from "@/context/authContext";
-import { useToast } from "@/hooks/use-toast";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,
+CardDescription,
+CardFooter,
+CardHeader,
+CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+Tabs,
+TabsContent,
+TabsList,
+TabsTrigger,
 } from "@/components/ui/tabs";
 import {
-  ExternalLink,
-  BarChart,
-  Clock,
-  GraduationCap,
-  Briefcase,
-  Award,
-  ArrowRight,
-  CheckCircle,
-  TrendingUp,
-  Building,
-  MapPin,
-  AlertCircle,
-  CircleDollarSign,
-  BookOpen,
-  Star,
-  Compass
+ExternalLink,
+BarChart,
+Clock,
+GraduationCap,
+Briefcase,
+Award,
+ArrowRight,
+CheckCircle,
+TrendingUp,MapPin,
+AlertCircle,
+CircleDollarSign,
+BookOpen,
+Star,
+Compass
 } from "lucide-react";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+Accordion,
+AccordionContent,
+AccordionItem,
+AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+Table,
+TableBody,
+TableCaption,
+TableCell,
+TableHead,
+TableHeader,
+TableRow,
 } from "@/components/ui/table";
 
 interface Recommendation {
@@ -77,8 +74,7 @@ interface Recommendation {
 
 export default function AssessmentResultsPage() {
   const { t } = useTranslation();
-  const { user, isAuthenticated } = useAuth();
-  const { toast } = useToast();
+  const { isAuthenticated } = useAuth();
   const [, params] = useRoute<{ id: string }>("/career-assessment/results/:id");
   const [activeTab, setActiveTab] = useState("recommendations");
   
@@ -190,7 +186,7 @@ export default function AssessmentResultsPage() {
           <CardHeader>
             <CardTitle>Assessment Summary</CardTitle>
             <CardDescription>
-              Completed on {new Date(assessment.createdAt).toLocaleDateString()}
+              {assessment.createdAt ? `Completed on ${new Date(assessment.createdAt).toLocaleDateString()}` : "Completion date unavailable"}
             </CardDescription>
           </CardHeader>
           <CardContent>

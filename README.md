@@ -247,3 +247,17 @@ Add API documentation section
 
 Or tailor it for a resume/project portfolio 🚀
 
+### Job search configuration
+
+Set the server environment variable `JOOBLE_API_KEY` to enable job search.
+The endpoint returns a service-unavailable response until a key is configured.
+
+### Local database and test setup
+
+Set DATABASE_URL in the server environment or a local .env file before starting
+the app. Production also requires a private SESSION_SECRET. The Gemini endpoint
+uses GEMINI_API_KEY when configured.
+
+Run npm test with DATABASE_URL_TEST pointed at a disposable
+PostgreSQL database. The test suite deletes its test data, so use a separate
+database from the application's DATABASE_URL.

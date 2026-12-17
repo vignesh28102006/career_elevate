@@ -1,10 +1,12 @@
-import { db } from "../db";
+import { closeTestDatabase, db } from "../db";
+import { setupDatabase } from "../db-setup";
 import { users, careerAssessments } from "@shared/schema";
 import { eq } from "drizzle-orm";
 import { hashPassword } from "../utils/password";
 
 describe("Database Tests", () => {
   beforeAll(async () => {
+    await setupDatabase();
     // Ensure we have a clean test database
     await db.delete(careerAssessments);
     await db.delete(users);
@@ -14,6 +16,7 @@ describe("Database Tests", () => {
     // Clean up after tests
     await db.delete(careerAssessments);
     await db.delete(users);
+    await closeTestDatabase();
   });
 
   test("Database connection works", async () => {

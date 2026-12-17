@@ -1,41 +1,33 @@
 import React from "react";
 import {
-  Briefcase,
-  GraduationCap,
-  CheckCircle,
-  Building,
-  Users,
-  Laptop,
-  Heart,
-  Camera,
-  Utensils,
-  Plane,
-  BarChart,
-  BookOpen,
-  FileText,
-  TrendingUp,
-  Truck,
-  Flower,
-  Hammer,
-  Wrench,
-  Smartphone,
-  Code,
-  Globe,
-  Library,
-  Radio,
-  MessageSquare,
-  Award,
+Briefcase,
+GraduationCap,
+CheckCircle,
+Building,
+Users,
+Laptop,
+Heart,
+Camera,
+Utensils,
+Plane,
+BarChart,
+BookOpen,
+FileText,
+TrendingUp,
+Truck,
+Flower,
+Hammer,
+Wrench,Code,
+Globe,
+Library,Award
 } from "lucide-react";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,
+CardDescription,CardHeader,
+CardTitle
 } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
+import { Tabs,TabsList,TabsTrigger,TabsContent } from "@/components/ui/tabs";
 
 // Define career path types for different education levels
 interface CareerField {

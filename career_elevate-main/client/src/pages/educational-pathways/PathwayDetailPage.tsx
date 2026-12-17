@@ -1,35 +1,33 @@
-import { useState, useEffect } from "react";
-import { Link, useLocation } from "wouter";
+import { useState,useEffect } from "react";
+import { Link,useLocation } from "wouter";
 import { EducationalPathway } from "@shared/schema";
-import { getCollegesByFilters, College } from "@/data/colleges";
-import { getExamsByCareer, EntranceExam } from "@/data/entranceExams";
+import { getCollegesByFilters,College } from "@/data/colleges";
+import { getExamsByCareer,EntranceExam } from "@/data/entranceExams";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,
+CardDescription,CardHeader,
+CardTitle
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
+Tabs,
+TabsContent,
+TabsList,
+TabsTrigger,
 } from "@/components/ui/tabs";
 import {
-  GraduationCap,
-  BookOpen,
-  Building,
-  Heart,
-  Scale,
-  Briefcase,
-  TrendingUp,
-  Calendar,
-  School,
-  DollarSign,
-  ArrowLeft
+GraduationCap,
+BookOpen,
+Building,
+Heart,
+Scale,
+Briefcase,
+TrendingUp,
+Calendar,
+School,
+DollarSign,
+ArrowLeft
 } from "lucide-react";
 
 // Detail view component for pathway

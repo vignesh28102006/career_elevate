@@ -1,6 +1,5 @@
 import { db } from "./db";
 import { storage } from "./storage";
-import { users, careerAssessments, educationalPathways, payments } from "@shared/schema";
 
 export async function setupDatabase() {
   try {

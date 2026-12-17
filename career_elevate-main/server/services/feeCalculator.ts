@@ -17,7 +17,7 @@ interface FeeStructure {
 }
 
 export function calculateFees(
-  educationLevel: EducationLevel,
+  _educationLevel: EducationLevel,
   careerPath: CareerPath,
   collegeType: CollegeType
 ): FeeStructure {

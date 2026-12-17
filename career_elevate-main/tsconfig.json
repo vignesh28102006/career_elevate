@@ -28,6 +28,5 @@
     "shared",
     "*.ts",
     "server/tests/**/*.ts"
-  ],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  ]
 }

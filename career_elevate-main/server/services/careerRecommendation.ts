@@ -24,55 +24,20 @@ export interface Recommendation {
   budgetCategory?: string;
 }
 
-/**
- * Gets career recommendations based on user assessment using AI
- */
-export async function getCareerRecommendations(assessment: CareerAssessment): Promise<Recommendation[]> {
-  // Remove any OpenAI-related code or fallback logic
-  // ... existing code ...
-}
-
-/**
- * Converts AI-specific recommendations to standard format
- */
-function convertAiRecommendationsToStandard(aiRecommendations: AiCareerRecommendation[]): Recommendation[] {
-  return aiRecommendations.map(rec => ({
-    pathwayId: rec.pathwayId,
-    score: rec.score,
-    reason: rec.reason,
-    careerOptions: rec.careerOptions,
-    estimatedSalary: rec.estimatedSalary,
-    growthPotential: rec.growthPotential,
-    suggestedCourses: rec.suggestedCourses,
-    strengthsMatchScore: rec.strengthsMatchScore,
-    weaknessAreas: rec.weaknessAreas,
-    timeToEmployment: rec.timeToEmployment,
-    regionalDemand: rec.regionalDemand
-  }));
+export function getCareerRecommendations(assessment: CareerAssessment): Promise<Recommendation[]> {
+  return getBasicRecommendations(assessment);
 }
 
 /**
  * Creates generic career recommendations based on education level
  * Used as a fallback when no pathways exist in the database
  */
-import { 
-  getEntranceExamsByEducationLevel, 
-  getEntranceExamsByCareerPath,
-  getCollegesByFilters,
-  EntranceExam,
-  College
+import {
+getEntranceExamsByEducationLevel,
+getEntranceExamsByCareerPath,
+getCollegesByFilters
 } from './entranceExamData';
 
-interface EnhancedRecommendation {
-  id: number;
-  title: string;
-  careerOptions: string[];
-  suggestedCourses: string[];
-  requiredExams: EntranceExam[];
-  suggestedColleges: College[];
-  salaryRange: string;
-  growthPotential: string;
-}
 
 function createGenericRecommendations(assessment: CareerAssessment): Recommendation[] {
   const recommendations: Recommendation[] = [];

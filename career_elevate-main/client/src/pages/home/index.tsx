@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Helmet } from "react-helmet";
 import { useTranslation } from "react-i18next";
 import HeroSection from "./HeroSection";
@@ -15,6 +14,7 @@ export default function Home() {
   // Fetch educational pathways for the home page
   const { data: pathways } = useQuery({
     queryKey: ['/api/pathways'],
+    queryFn: () => getEducationalPathways(),
     staleTime: 5 * 60 * 1000, // 5 minutes
   });
 
